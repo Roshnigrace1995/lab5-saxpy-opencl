@@ -1,0 +1,19 @@
+__kernel void saxpy_opt2(const float a,
+                         __global const float *x,
+                         __global const float *y,
+                         __global float *z)
+{
+    int i = get_global_id(0);
+    __local float local_x[256];
+    __local float local_y[256];
+
+    int lid = get_local_id(0);
+    int gid = get_global_id(0);
+
+    local_x[lid] = x[gid];
+    local_y[lid] = y[gid];
+
+    barrier(CLK_LOCAL_MEM_FENCE);
+
+    z[gid] = a * local_x[lid] + local_y[lid];
+}

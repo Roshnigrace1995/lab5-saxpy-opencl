@@ -1,0 +1,14 @@
+__kernel void saxpy_opt1(const float a,
+                         __global const float *x,
+                         __global const float *y,
+                         __global float *z)
+{
+    int i = get_global_id(0);
+
+    // Unroll by factor of 2
+    if (i * 2 + 1 < get_global_size(0)) {
+        int idx = i * 2;
+        z[idx]   = a * x[idx]   + y[idx];
+        z[idx+1] = a * x[idx+1] + y[idx+1];
+    }
+}

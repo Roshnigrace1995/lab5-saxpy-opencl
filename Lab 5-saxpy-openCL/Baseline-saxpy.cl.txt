@@ -1,0 +1,12 @@
+__kernel void saxpy_kernel(
+    const float a,
+    __global const float* x,
+    __global const float* y,
+    __global float* z,
+    const int n)
+{
+    int i = get_global_id(0);
+    if (i < n) {
+        z[i] = a * x[i] + y[i];
+    }
+}

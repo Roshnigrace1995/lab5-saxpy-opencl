@@ -1,0 +1,12 @@
+typedef float4 v4;
+
+__kernel void saxpy_opt3(const float a,
+                         __global const v4 *x,
+                         __global const v4 *y,
+                         __global v4 *z)
+{
+    int i = get_global_id(0);
+    v4 xv = x[i];
+    v4 yv = y[i];
+    z[i] = a * xv + yv;
+}
